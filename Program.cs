@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace rt
@@ -37,7 +38,7 @@ namespace rt
                 new Ellipsoid(new Vector(  0.0, -25.0, 155.0), new Vector(0.5, 0.5, 2.0), 5.0, Color.BLUE),
                 
                 new Ellipsoid(new Vector( 35.0,  10.0, 100.0), new Vector(5.0, 5.0, 0.5), 5.0, Color.YELLOW),
-                //new Ellipsoid(new Vector( 35.0,  10.0, 105.0), new Vector(5.0, 5.0, 0.5), 5.0, Color.YELLOW),
+                //new Ellipsoid(new Vector( 35.0,  10.0, 105.0), new Vector(5.0, 5.0, 0.5), 5.0, Color.YELLOW), // used for testing
                 new Ellipsoid(new Vector(  0.0,  10.0, 135.0), new Vector(0.5, 5.0, 5.0), 5.0, Color.CYAN),
                 new Ellipsoid(new Vector( 35.0, -25.0, 135.0), new Vector(5.0, 0.5, 5.0), 5.0, Color.MAGENTA),
                 
@@ -62,7 +63,7 @@ namespace rt
             const int width = 800;
             const int height = 600;
 
-            // Go around an approximate middle of the scene and generate frames
+            // go around an approximate middle of the scene and generate frames
             var middle = new Vector(0.0, -5.0, 100.0);
             var up = new Vector(0, -1, 0).Normalize();
             var first = new Vector(0, 0, 1).Normalize();
@@ -78,6 +79,7 @@ namespace rt
                 {
                     var k = ind[0];
                     var a = (step * k) * Math.PI / 180.0;
+                    var ellipsoidRotation = Quaternion.FromAxisAngle(a, new Vector(1, 1, 1).Normalize());
                     var ca =  Math.Cos(a);
                     var sa =  Math.Sin(a);
             
@@ -87,14 +89,17 @@ namespace rt
                         middle - dir * dist,
                         dir,
                         up,
-                        130.0, // Im messed around with this, i used to be 65 / 130.0
+                        130.0, // I messed around with this, it used to be 65 
                         160.0,
                         120.0,
                         0.0,
                         1000.0
                     );
             
+                    var rotatedGeometries = geometries.Select(g => g is not Ellipsoid e ? g : new Ellipsoid(e) {Rotation = ellipsoidRotation}).ToArray();
                     var filename = frames+"/" + $"{k + 1:000}" + ".png";
+            
+                    var rt = new RayTracer(rotatedGeometries, lights);
             
                     rt.Render(camera, width, height, filename);
                     Console.WriteLine($"Frame {k+1}/{n} completed");

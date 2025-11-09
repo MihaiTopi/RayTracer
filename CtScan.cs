@@ -78,7 +78,7 @@ public class CtScan: Geometry
             if (Math.Abs(d) < 1e-8)
             {
                 if (o < mn || o > mx)
-                    return false; // Parallel and outside bounds
+                    return false; // parallel and outside bounds
             }
             else
             {
@@ -99,11 +99,11 @@ public class CtScan: Geometry
 
     public override Intersection GetIntersection(Line line, double minDist, double maxDist)
     {
-        // Step 1: check bounding box
+        // check bounding box
         if (!IntersectAABB(line, _v0, _v1, minDist, maxDist, out double tEnter, out double tExit))
             return Intersection.NONE;
 
-        // Step 2: volume ray marching with alpha blending
+        // ray matching with alpha blending
         double step = Math.Min(_thickness[0], Math.Min(_thickness[1], _thickness[2])) * _scale;
 
         Color accumColor = new Color(0, 0, 0, 0);
@@ -114,17 +114,17 @@ public class CtScan: Geometry
             Vector p = line.X0 + line.Dx * t;
             Color voxelColor = GetColor(p);
 
-            // skip fully transparent voxels
+            // skip transparent voxels
             if (voxelColor.Alpha < 0.01)
                 continue;
 
-            // Alpha compositing: front-to-back
+            // alpha compositing: front-to-back
             double alpha = voxelColor.Alpha * (1 - accumColor.Alpha);
             accumColor += voxelColor * alpha;
 
             lastPos = p;
 
-            // early exit if fully opaque
+            // if fully opaque
             if (accumColor.Alpha >= 0.95)
                 break;
         }
@@ -132,14 +132,14 @@ public class CtScan: Geometry
         if (accumColor.Alpha < 0.01)
             return Intersection.NONE;
 
-        // Step 3: compute normal at last visible voxel for lighting
+        // Scompute normal at last visible voxel for lighting
         Vector normal = GetNormal(lastPos);
 
         return new Intersection(
-            true,                  // Valid
-            true,                  // Visible
-            this,                  // Geometry
-            line,                  // Line
+            true, // is valid
+            true, // is visible
+            this, // is geometry
+            line, // line
             (lastPos - line.X0).Length(), // T distance along ray
             normal,
             Material.FromColor(accumColor), // temporary material from voxel color

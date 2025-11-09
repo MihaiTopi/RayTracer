@@ -39,11 +39,11 @@ namespace rt
             double distanceToLight = toLight.Length();
             toLight.Normalize();
 
-            // Explicit ray definition: origin and DIRECTION (not origin + direction)
-            // Line shadowRay = new Line(point + toLight * 0.001, point + toLight * 0.002);
+            // explicit ray definition: origin and DIRECTION (not origin + direction)
+            // line shadowRay = new Line(point + toLight * 0.001, point + toLight * 0.002);
             Line shadowRay = new Line(point + toLight * 0.001, point + toLight * distanceToLight);
 
-            // Check if anything blocks light before reaching the light
+            // check if anything blocks light first
             Intersection occ = FindFirstIntersection(shadowRay, 0.001, distanceToLight);
 
             return !occ.Valid;

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Numerics;
 
 namespace rt
 {
@@ -84,6 +85,18 @@ namespace rt
                 Z /= norm;
             }
             return this;
+        }
+        
+        public void Rotate(Quaternion q)
+        {
+            // TODO: ADD CODE HERE
+            var p = new Quaternion(0, X, Y, Z);
+
+            var qr = q * p * q.Conjugate();
+
+            X = qr.X;
+            Y = qr.Y;
+            Z = qr.Z;
         }
     }
 }

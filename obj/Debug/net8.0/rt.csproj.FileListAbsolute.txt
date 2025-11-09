@@ -21,3 +21,4 @@ C:\SmallChest\Faculta\ANUL III\Semestrul I\VirtualReality\rt\rt\obj\Debug\net8.0
 C:\SmallChest\Faculta\ANUL III\Semestrul I\VirtualReality\rt\rt\obj\Debug\net8.0\rt.pdb
 C:\SmallChest\Faculta\ANUL III\Semestrul I\VirtualReality\rt\rt\obj\Debug\net8.0\rt.genruntimeconfig.cache
 C:\SmallChest\Faculta\ANUL III\Semestrul I\VirtualReality\rt\rt\obj\Debug\net8.0\ref\rt.dll
+C:\SmallChest\Faculta\ANUL III\Semestrul I\VirtualReality\rt\rt\obj\Debug\net8.0\rt.sourcelink.json

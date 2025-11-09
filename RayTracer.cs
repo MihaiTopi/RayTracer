@@ -34,7 +34,7 @@ namespace rt
 
         private bool IsLit(Vector point, Light light)
         {
-            // TODO
+            // DONE
             Vector toLight = light.Position - point;
             double distanceToLight = toLight.Length();
             toLight.Normalize();
@@ -93,8 +93,13 @@ namespace rt
 
                             if (IsLit(hit.Position, light))
                             {
-                                double intensity = Math.Max(0, hit.Normal * L); // dot product
-                                pixelColor += hit.Color * light.Diffuse * intensity;
+                                double diffuse = Math.Max(0, hit.Normal * L);
+                                Vector V = (camera.Position - hit.Position).Normalize();
+                                Vector R = hit.Normal * (2 * (hit.Normal * L)) - L;
+                                double specular = Math.Pow(Math.Max(0, R * V), hit.Material.Shininess);
+
+                                pixelColor += hit.Color * hit.Material.Diffuse * diffuse;
+                                pixelColor += light.Specular * specular;
                             }
                         }
                     }

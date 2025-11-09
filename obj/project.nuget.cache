@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "dgSpecHash": "LsqRq4kMIO0=",
+  "success": true,
+  "projectFilePath": "C:\\SmallChest\\Faculta\\ANUL III\\Semestrul I\\VirtualReality\\rt\\rt\\rt.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\mihai\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0-rc.2.23479.6\\microsoft.win32.systemevents.8.0.0-rc.2.23479.6.nupkg.sha512",
+    "C:\\Users\\mihai\\.nuget\\packages\\skiasharp\\3.119.1\\skiasharp.3.119.1.nupkg.sha512",
+    "C:\\Users\\mihai\\.nuget\\packages\\skiasharp.nativeassets.macos\\3.119.1\\skiasharp.nativeassets.macos.3.119.1.nupkg.sha512",
+    "C:\\Users\\mihai\\.nuget\\packages\\skiasharp.nativeassets.win32\\3.119.1\\skiasharp.nativeassets.win32.3.119.1.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
+      "projectPath": "C:\\SmallChest\\Faculta\\ANUL III\\Semestrul I\\VirtualReality\\rt\\rt\\rt.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\SmallChest\\Faculta\\ANUL III\\Semestrul I\\VirtualReality\\rt\\rt\\rt.csproj",
+      "targetGraphs": []
+    }
+  ]
+}

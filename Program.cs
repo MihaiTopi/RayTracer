@@ -58,7 +58,6 @@ namespace rt
                 new Light(new Vector( 65.0, -35.0, 165.0), new Color(0.8, 0.8, 0.8, 1.0), new Color(0.8, 0.8, 0.8, 1.0), new Color(0.8, 0.8, 0.8, 1.0), 1.0),
                 new Light(new Vector( 65.0,  40.0, 165.0), new Color(0.8, 0.8, 0.8, 1.0), new Color(0.8, 0.8, 0.8, 1.0), new Color(0.8, 0.8, 0.8, 1.0), 1.0)
             };
-            var rt = new RayTracer(geometries, lights);
 
             const int width = 800;
             const int height = 600;
@@ -89,7 +88,7 @@ namespace rt
                         middle - dir * dist,
                         dir,
                         up,
-                        130.0, // I messed around with this, it used to be 65 
+                        130.0, // I messed around with this, it used to be 65 | I use 130
                         160.0,
                         120.0,
                         0.0,
